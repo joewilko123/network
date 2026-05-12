@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Network — Founding Members</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafaf8;
+    --off-white: #f2f0eb;
+    --muted: #8a8880;
+    --border: rgba(10,10,10,0.1);
+    --border-strong: rgba(10,10,10,0.2);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: var(--black);
+  }
+  .nav-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 0.5px;
+    background: var(--muted);
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .hero-body {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.45s;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.75; }
+
+  /* DIVIDER */
+  .rule {
+    max-width: 720px;
+    margin: 0 auto;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+  .manifesto-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-top: 0.5px solid var(--border);
+    align-items: start;
+  }
+  .manifesto-item:last-child { border-bottom: 0.5px solid var(--border); }
+  .manifesto-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 3px;
+    font-style: italic;
+  }
+  .manifesto-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--black);
+    font-weight: 300;
+  }
+  .manifesto-text strong {
+    font-weight: 500;
+  }
+
+  /* WHAT YOU GET */
+  .pillars {
+    background: var(--off-white);
+    padding: 5rem 2rem;
+  }
+  .pillars-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .pillars-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+    border: 0.5px solid var(--border-strong);
+  }
+  .pillar-item {
+    padding: 2rem;
+    border-right: 0.5px solid var(--border-strong);
+    border-bottom: 0.5px solid var(--border-strong);
+    background: var(--white);
+    transition: background 0.2s;
+  }
+  .pillar-item:hover { background: var(--off-white); }
+  .pillar-number {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+  }
+  .pillar-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .pillar-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* WHO IT'S FOR */
+  .for-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .for-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+  .for-list {
+    list-style: none;
+  }
+  .for-list li {
+    padding: 1.25rem 0;
+    border-top: 0.5px solid var(--border);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--black);
+    font-weight: 300;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .for-list li:last-child { border-bottom: 0.5px solid var(--border); }
+  .for-list li::before {
+    content: '—';
+    color: var(--muted);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .transformation-block {
+    margin: 2.5rem 0;
+    padding: 2rem;
+    border-left: 2px solid var(--black);
+    background: var(--off-white);
+  }
+  .transformation-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--black);
+    font-weight: 300;
+    font-style: italic;
+    font-family: var(--serif);
+  }
+  .not-for {
+    margin-top: 0;
+    padding: 1.5rem;
+    border: 0.5px solid var(--border);
+    background: var(--off-white);
+  }
+  }
+  .not-for-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .not-for-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* APPLICATION FORM */
+  .application {
+    background: var(--black);
+    padding: 6rem 2rem;
+  }
+  .application-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .app-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,250,248,0.6);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .app-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 0.5px;
+    background: rgba(250,250,248,0.6);
+  }
+  .app-headline {
+    font-family: var(--serif);
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .app-sub {
+    font-size: 15px;
+    color: rgba(250,250,248,0.75);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    max-width: 460px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-field {
+    margin-bottom: 1.25rem;
+  }
+  .form-field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250,250,248,0.7);
+    margin-bottom: 8px;
+  }
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    width: 100%;
+    background: rgba(250,250,248,0.08);
+    border: 0.5px solid rgba(250,250,248,0.25);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: rgba(250,250,248,0.35);
+  }
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus {
+    border-color: rgba(250,250,248,0.4);
+  }
+  .form-field textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+  .form-field select {
+    cursor: pointer;
+    color: rgba(250,250,248,0.6);
+  }
+  .form-field select option {
+    background: var(--black);
+    color: var(--white);
+  }
+  .submit-wrap {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .btn-apply {
+    padding: 16px 40px;
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    border-radius: 0;
+  }
+  .btn-apply:hover { opacity: 0.8; }
+  .submit-note {
+    font-size: 12px;
+    color: rgba(250,250,248,0.5);
+    line-height: 1.6;
+  }
+
+  /* SUCCESS */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .success-state h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .success-state p {
+    font-size: 15px;
+    color: rgba(250,250,248,0.5);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--black);
+    font-style: italic;
+  }
+  .footer-note {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 4rem 1.5rem 3rem; }
+    .manifesto, .for-section { padding: 4rem 1.5rem; }
+    .pillars { padding: 4rem 1.5rem; }
+    .application { padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-headline { font-size: 38px; }
+    nav { padding: 1.25rem 1.5rem; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Joe Wilko</span>
+  <span class="nav-tag">Private Network — 2026</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Founding members — limited spots</p>
+  <h1 class="hero-headline">Every man who made it<br>had one unfair advantage<br>you don't yet.<br><em>A room like this.</em></h1>
+  <p class="hero-body">Most young entrepreneurs are building alone. Wrong room. Wrong people. Wrong environment.<br><br>This is the private network for the ones who are serious.<br><br>Before the money proves it.<br><br>The right room doesn't just change who you know. It changes who you become.</p>
+  <div class="hero-cta">
+    <a href="#apply" class="btn-primary">Apply for the waiting list</a>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <p class="section-label">Why this exists</p>
+
+  <div class="manifesto-item">
+    <span class="manifesto-num">01</span>
+    <p class="manifesto-text">You're not lacking strategy. You're lacking a room where <strong>serious people hold each other to a standard</strong> most people don't even set for themselves. That standard is what moves you.</p>
+  </div>
+  <div class="manifesto-item">
+    <span class="manifesto-num">02</span>
+    <p class="manifesto-text">Your environment is your biology. Neuroscience is clear — you absorb the ambition level and the ceiling of everyone around you. <strong>Change the room and you change the ceiling.</strong> It's not motivational. It's neurological.</p>
+  </div>
+  <div class="manifesto-item">
+    <span class="manifesto-num">03</span>
+    <p class="manifesto-text">The men winning aren't smarter than you. They found the right room earlier. <strong>The room compressed their timeline.</strong> That's what it will do for yours.</p>
+  </div>
+  <div class="manifesto-item">
+    <span class="manifesto-num">04</span>
+    <p class="manifesto-text">A <strong>hand-picked network of young entrepreneurs</strong> — pre-success, in the trenches, building in real time. Everyone in the room is actually in it. The result is an environment that makes staying stagnant almost impossible.</p>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<div style="max-width:720px;margin:0 auto;padding:3rem 2rem;text-align:center;">
+  <a href="#apply" class="btn-primary">Apply for the waiting list</a>
+</div>
+
+<div class="rule"></div>
+<section class="pillars">
+  <div class="pillars-inner">
+    <p class="pillars-label">What's inside</p>
+    <div class="pillars-grid">
+      <div class="pillar-item">
+        <p class="pillar-number">001</p>
+        <h3 class="pillar-title">The room</h3>
+        <p class="pillar-desc">Hand-picked. No spectators. Everyone building something real. The environment itself is the product. Within weeks your baseline shifts — what you tolerate, what you expect, what you believe is possible.</p>
+      </div>
+      <div class="pillar-item">
+        <p class="pillar-number">002</p>
+        <h3 class="pillar-title">Weekly hot seats</h3>
+        <p class="pillar-desc">Put your business in front of the group. Honest feedback from people in the trenches — not gurus who've forgotten what early stage feels like. One hot seat can do what months of solo thinking can't.</p>
+      </div>
+      <div class="pillar-item">
+        <p class="pillar-number">003</p>
+        <h3 class="pillar-title">Deal board</h3>
+        <p class="pillar-desc">The room starts paying you back. Collabs, referrals, skill swaps between people who are actually building. The network becomes a revenue channel — not just a community.</p>
+      </div>
+      <div class="pillar-item">
+        <p class="pillar-number">004</p>
+        <h3 class="pillar-title">Accountability</h3>
+        <p class="pillar-desc">Monthly check-ins. Real progress tracking. Serious men watching your progress changes your behaviour at an identity level. You stop letting yourself off the hook because the room won't let you.</p>
+      </div>
+      <div class="pillar-item">
+        <p class="pillar-number">005</p>
+        <h3 class="pillar-title">Resource vault</h3>
+        <p class="pillar-desc">Tools, frameworks, scripts, templates that actually get used at this stage. Grows as members contribute what's working. Hours saved. Mistakes avoided. Timeline compressed.</p>
+      </div>
+      <div class="pillar-item">
+        <p class="pillar-number">006</p>
+        <h3 class="pillar-title">Building in public</h3>
+        <p class="pillar-desc">Joe's real numbers. Real decisions. Real mistakes — documented inside in real time. Not coaching from a highlight reel. In the mud with you. You watch the process, not just the outcome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<div style="max-width:720px;margin:0 auto;padding:3rem 2rem;text-align:center;">
+  <p style="font-size:14px;color:var(--muted);margin-bottom:1.25rem;letter-spacing:0.04em;">Founding member spots are limited and hand-picked.</p>
+  <a href="#apply" class="btn-primary">Apply for the waiting list</a>
+</div>
+
+<div class="rule"></div>
+
+<!-- WHO IT'S FOR -->
+<section class="for-section">
+  <p class="for-label">Who this is for</p>
+  <ul class="for-list">
+    <li>You feel the ceiling of your current environment. You've grown past the people around you and you're not sure where to go next.</li>
+    <li>You're building something — a product, a service, a brand — and you've been at it long enough to know it's real work.</li>
+    <li>You're making money — just not enough to call it success yet. You've got proof it works. Now you need the right room to scale it.</li>
+    <li>You're done consuming. Done watching. Done planning. You want to be around people who are actually moving.</li>
+    <li>You're between 18 and 30 and you refuse to waste it.</li>
+  </ul>
+
+  <div class="transformation-block">
+    <p class="transformation-text">Six months inside this room looks like this: you've got two collaborations running with other members, you've had your business torn apart and rebuilt in a hot seat, you've watched three people in the room hit their first £5k month, and you've stopped making decisions alone.</p>
+    <p class="transformation-text" style="margin-top: 1rem;">The version of you that comes out of this room makes faster decisions, thinks bigger, and operates from a completely different baseline. Not because you consumed more content. Because you changed your environment.</p>
+    <p class="transformation-text" style="margin-top: 1rem;">That's the point. That's always been the point.</p>
+  </div>
+
+  <div class="not-for">
+    <p class="not-for-label">This is not for you if</p>
+    <p class="not-for-text">You haven't made any money from your business yet and are still figuring out if the idea works. You're looking for a course or a curriculum. You're not prepared to show up honestly and be held to a standard.</p>
+  </div>
+</section>
+
+<div style="max-width:720px;margin:0 auto;padding:3rem 2rem;text-align:center;">
+  <p style="font-size:14px;color:var(--muted);margin-bottom:1.25rem;letter-spacing:0.04em;">The version of you that gets in is not the same one that comes out.</p>
+  <a href="#apply" class="btn-primary">Apply for the waiting list</a>
+</div>
+
+<!-- APPLICATION -->
+<section class="application" id="apply">
+  <div class="application-inner">
+    <div id="form-section">
+      <p class="app-eyebrow">Founding member application</p>
+      <h2 class="app-headline">Apply for the<br>waiting list.</h2>
+      <p class="app-sub">The version of you that gets in is not the same one that comes out. Spots are hand-picked and limited — I read every application personally. Fill this out honestly. Founding member pricing locks in at launch.</p>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>First name</label>
+          <input type="text" id="f-name" placeholder="Joe" />
+        </div>
+        <div class="form-field">
+          <label>Email address</label>
+          <input type="email" id="f-email" placeholder="joe@example.com" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>What are you building?</label>
+        <textarea id="f-building" placeholder="Be specific. What's the product, who's it for, where are you at with it right now..."></textarea>
+      </div>
+
+      <div class="form-field">
+        <label>How long have you been working on it?</label>
+        <select id="f-duration">
+          <option value="">Select...</option>
+          <option>Less than 3 months</option>
+          <option>3–6 months</option>
+          <option>6–12 months</option>
+          <option>Over a year</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>What's the honest reason you want in?</label>
+        <textarea id="f-why" placeholder="Not the polished answer. The real one — what's actually missing right now..."></textarea>
+      </div>
+
+      <div class="submit-wrap">
+        <button class="btn-apply" onclick="handleSubmit()">Apply for founding member access</button>
+        <p class="submit-note">Applications reviewed personally. You'll hear back before doors open.<br>Founding member pricing rises after the first cohort fills.</p>
+      </div>
+    </div>
+
+    <div class="success-state" id="success-section">
+      <h3>Application received.</h3>
+      <p>I'll read it personally and be in touch before founding member spots open. Keep building.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Joe Wilko</span>
+  <span class="footer-note">Private Network — Founding Members 2026</span>
+</footer>
+
+<script>
+  const BEEHIIV_API_KEY = 'ZSHB7zwgDKAb7N7GAp1bmEQZpF9WIUw8dkxf3YmaqMEZVxEcWEoO8mam6XExTrEi';
+  const BEEHIIV_PUB_ID = 'pub_bfe9e1cd-2554-434c-ba05-f73319c3f409';
+
+  async function handleSubmit() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const building = document.getElementById('f-building').value.trim();
+    const duration = document.getElementById('f-duration').value;
+    const why = document.getElementById('f-why').value.trim();
+
+    if (!name || !email || !building || !duration || !why) {
+      alert('Fill out every field — I need the full picture.');
+      return;
+    }
+
+    const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailReg.test(email)) {
+      alert('Enter a valid email address.');
+      return;
+    }
+
+    const btn = document.querySelector('.btn-apply');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(`https://api.beehiiv.com/v2/publications/${BEEHIIV_PUB_ID}/subscriptions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${BEEHIIV_API_KEY}`
+        },
+        body: JSON.stringify({
+          email: email,
+          first_name: name,
+          status: 'active',
+          send_welcome_email: false,
+          custom_fields: [
+            { name: 'building', value: building },
+            { name: 'duration', value: duration },
+            { name: 'why', value: why }
+          ]
+        })
+      });
+
+      if (res.ok || res.status === 201) {
+        document.getElementById('form-section').style.display = 'none';
+        document.getElementById('success-section').style.display = 'block';
+      } else {
+        const err = await res.json();
+        console.error('Beehiiv error:', err);
+        btn.textContent = 'Apply for founding member access';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again.');
+      }
+    } catch (e) {
+      console.error('Network error:', e);
+      btn.textContent = 'Apply for founding member access';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
